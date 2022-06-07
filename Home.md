@@ -423,6 +423,68 @@ namespace WindowsFormsApp2
     }
 }
 ```
+### 從證交所網站抓資料
+```
+namespace WindowsFormsApp2
+{
+    internal class CStockWebAccess
+    {
+        CStock myDeserializedClass;
+
+        public CStock getstock(string mYear, string Month, string mStockid)
+        {
+            return getstockAsync(mYear, Month, mStockid).GetAwaiter().GetResult();
+        }
+
+        private async System.Threading.Tasks.Task<CStock> getstockAsync(string mYear, string Month, string mStockid)
+        {
+            CStock myDeserializedClass = new CStock();
+            int mMonth = Int32.Parse(Month); ;
+            if (mMonth > 10)//將變數帶入網址
+            {
+                string URI = "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=" + mYear + Month + "01&stockNo=" + mStockid;
+                Debug.Print(URI);
+                return await GetRequestAsync(URI);                
+            }
+            else//將變數帶入網址
+            {
+                string URI = "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=" + mYear + "0" + Month + "01&stockNo=" + mStockid;
+                Debug.Print(URI);
+                return await GetRequestAsync(URI);                
+            }                 
+            
+        }
+        private async System.Threading.Tasks.Task<CStock> GetRequestAsync(string URI)//獲取來自網址的資料
+        {
+            CStock data = new CStock();
+            try
+            {
+                using (HttpClient client = new HttpClient())//定義新的HttpClient(client)
+                {
+                    using (HttpResponseMessage response = await client.GetAsync(URI))
+                    {
+                        using (HttpContent content = response.Content)
+                        {
+                            string mycontent = await content.ReadAsStringAsync();
+                            data = JsonConvert.DeserializeObject<CStock>(mycontent);//將資料轉成json格式                            
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Debug.Print(ex.Message);
+            }
+
+            return data;
+        }
+    }
+
+    
+}
+
+```
 ### 連接資料庫
 ```
 using System;
@@ -558,6 +620,6 @@ namespace WindowsFormsApp2
 }
 ```
 
-##初始畫面
+## 初始畫面
 ![初始畫面](https://user-images.githubusercontent.com/79679538/172459486-f81d9be3-a671-43ce-aab4-dd4c624abd38.JPG)
 

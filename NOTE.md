@@ -60,6 +60,10 @@ malloc分配過多，容易造成記憶體縫隙過多，會讓分配速度過�
 
 淨式程式速度可以很快，而且沒有分配失敗的問題。
 
+###  修改後的結果
+![image](https://user-images.githubusercontent.com/79679538/172472991-571e326d-65a7-4373-94cd-20ae9581ace1.png)
+
+
 
 
 

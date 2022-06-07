@@ -705,4 +705,11 @@ public class CMyFileAccess
 
 ## 初始畫面
 ![初始畫面](https://user-images.githubusercontent.com/79679538/172459486-f81d9be3-a671-43ce-aab4-dd4c624abd38.JPG)
+可以用日期查詢股票，也可以用股票編號查詢，並用FORM呈現出來。並連接資料庫，用按鈕可以把資料匯入資料庫，或是存入本機資料夾
+![getbyID](https://user-images.githubusercontent.com/79679538/172463237-98760c69-8e0d-43b4-a0e3-b1690b02d3d9.PNG)
+這是用股票編號查詢的結果
+![清除](https://user-images.githubusercontent.com/79679538/172463341-3542dacb-1115-4b21-a924-dc00f1704034.PNG)
+這是清除後的結果
+
+
 

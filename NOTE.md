@@ -4,3 +4,5 @@
 老師舉的例子
 
 ![image](https://user-images.githubusercontent.com/79679538/172467206-361c4165-4d70-41e3-a0fc-eb6f61b02a8b.png)
+![image](https://user-images.githubusercontent.com/79679538/172467387-96669b8b-ca7a-46fc-8ca4-e6887469f4ed.png)
+

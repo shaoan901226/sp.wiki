@@ -83,11 +83,19 @@ malloc和free要成對出現，因為C語言的記憶體漏洞(Memory leak)非�
 
      如何用指標進行記憶體映射輸出入
 ```
+函式指標
+
 ![image](https://user-images.githubusercontent.com/79679538/172475848-1954b7eb-14e2-48f6-89b4-7630dd0a80b2.png)
+
+字串與陣列初始化
 
 ![image](https://user-images.githubusercontent.com/79679538/172475950-03cd68df-992a-4a58-9a46-5dd09e891d34.png)
 
+結構陣列初始化
+
 ![image](https://user-images.githubusercontent.com/79679538/172476031-23c6fb57-fa43-4050-ad55-47cd6d578331.png)
+
+整個結構的回傳
 
 ![image](https://user-images.githubusercontent.com/79679538/172476064-577b78cc-18bc-4c07-97e4-fbacd00f1dcc.png)
 

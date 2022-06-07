@@ -14,7 +14,7 @@
 
 ![image](https://user-images.githubusercontent.com/79679538/172468704-f25388d5-bc76-4a73-afcf-cec9207ce6cd.png)
 
-### malloc的優缺點
+### malloc的優點
 ```
 1.撰寫程式時程式設計者不需要限制程式所能處理的最多資料項目。
 例如：
@@ -44,6 +44,7 @@ free(studentName);
 
 3.動態配置的記憶體其生命週期完全由程式設計者來控制：
 其生成在 malloc() 函式， 終結在 free() 函式， 可以在任何看得到此記憶體位址的函式內存取此區域記憶體的變數內容， 不像區域性變數 (local variable) 只有在開始執行一函式時才生成， 函式一完畢立刻就終結， 不能再被使用。
+### malloc的缺點
 ```
 malloc會讓
 ```

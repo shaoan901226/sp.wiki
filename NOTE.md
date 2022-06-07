@@ -85,5 +85,8 @@ malloc和free要成對出現，因為C語言的記憶體漏洞(Memory leak)非�
 ```
 ![image](https://user-images.githubusercontent.com/79679538/172475848-1954b7eb-14e2-48f6-89b4-7630dd0a80b2.png)
 
+![image](https://user-images.githubusercontent.com/79679538/172475950-03cd68df-992a-4a58-9a46-5dd09e891d34.png)
+
+
 
 

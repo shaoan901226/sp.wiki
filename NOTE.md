@@ -10,4 +10,8 @@
 
 ![image](https://user-images.githubusercontent.com/79679538/172468285-8a76d8bd-da79-400b-927a-9c1a7cb3fb1e.png)
 
+ 但還是不夠完美，因為這段程式用了malloc
+
+![image](https://user-images.githubusercontent.com/79679538/172468704-f25388d5-bc76-4a73-afcf-cec9207ce6cd.png)
+
 

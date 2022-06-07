@@ -15,11 +15,8 @@ int tempIdx = 0, labelIdx = 0;
 #define emit printf
 
 int isNext(char *set) { //...}
-
 int isEnd() { //...}
-
 char *next() { //...}
-
 char *skip(char *set) { //...}
 
 // F = (E) | Number | Id
@@ -75,7 +72,6 @@ void BLOCK() { //...}
 
 // PROG = STMTS
 void PROG() { //...}
-
 void parse() {
   printf("============ parse =============\n");
   tokenIdx = 0;

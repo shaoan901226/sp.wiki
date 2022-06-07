@@ -2,9 +2,9 @@
 
 我寫了一個可以從證交所抓到股票資訊的簡單程式
 
-##完整程式碼
+## 完整程式碼
 
-###
+### 主程式
 ```
 using System;
 using System.Collections.Generic;

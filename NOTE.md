@@ -54,7 +54,7 @@ malloc分配過多，容易造成記憶體縫隙過多，會讓分配速度過�
 ### 觀察C語言標準函式庫設計
 發現如:字串複製strcpy(a,b)，並沒有用到malloc。所以可以用無動態分配的淨式呼叫該函數。
 
-淨式字串複製範例
+### 淨式字串複製範例
 
 ![image](https://user-images.githubusercontent.com/79679538/172472072-ba658283-6bd3-44dc-87e9-dcbf88c163d8.png)
 

@@ -1,4 +1,5 @@
 ## do ... while
+```
 else if (tk == Do){  
     next();
     a = e + 1;
@@ -10,3 +11,4 @@ else if (tk == Do){
     if (tk == ';') next(); else { printf("%d: close ; expected\n", line); exit(-1); }
     *++e = BNZ; *++e = (int)a; // BNZ是代表不是 0 的時候跳，這裡是跳入迴圈
   }
+```

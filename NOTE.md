@@ -14,4 +14,40 @@
 
 ![image](https://user-images.githubusercontent.com/79679538/172468704-f25388d5-bc76-4a73-afcf-cec9207ce6cd.png)
 
+### malloc的優缺點
+```
+1.撰寫程式時程式設計者不需要限制程式所能處理的最多資料項目。
+例如：
+
+int iScore[50];
+char *StudentName[50];
+    .
+    .
+    .
+如果在程式內限定這些陣列的大小是 50 的話， 這個程式就只能處理最多 50 個學生的資料， 如果學生人數多於 50 的話， 必須要更改程式重新編譯才可以正確工作， 如果是用動態配置的話就沒有這個問題︰
+int numberOfStudents;
+int *iScores;
+char **studentName;
+printf("請輸入學生人數︰");
+scanf("%d",&numberOfStudents);
+iScores = (int *) malloc(numberOfStudents*sizeof(int));
+studentName = (char**) malloc(numberOfStudents*sizeof(char*));
+    .
+    .
+    .
+free(iScores);
+free(studentName);
+另外像文書編輯程式、 或是影像編輯應用程式通常不曉得要編輯的文件或是影像有多大， 因此通常以動態配置來取得存放這些資料的記憶體。
+
+2.製作資料結構
+例如︰串列 (List)，樹 (Tree)，不規則的多維陣列 (Triangular, Sparse...)...。
+
+3.動態配置的記憶體其生命週期完全由程式設計者來控制：
+其生成在 malloc() 函式， 終結在 free() 函式， 可以在任何看得到此記憶體位址的函式內存取此區域記憶體的變數內容， 不像區域性變數 (local variable) 只有在開始執行一函式時才生成， 函式一完畢立刻就終結， 不能再被使用。
+```
+malloc會讓
+```
+
+
+
 

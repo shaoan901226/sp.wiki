@@ -631,6 +631,77 @@ namespace WindowsFormsApp2
     }
 }
 ```
+### 將資料存入電腦資料夾
+```
+public class CMyFileAccess
+    {
+        
+
+        
+        public bool SaveCSV(string filename, List<List<string>> datass)
+        {
+            var stockCSV = new StreamWriter(filename);
+            try
+            {
+
+                foreach (List<string> datas in datass)//將data轉成csv檔
+                {
+
+                    string szLine = "";
+
+                    foreach (string data in datas)
+                    {
+                        string[] charsToRemove = new string[] { "," };
+                        string str = data;
+                        foreach (var c in charsToRemove)
+                        {
+                            str = str.Replace(c, string.Empty);
+                        }
+                        Debug.Print(str);
+                        szLine += str;
+                        szLine += ",";
+                    }
+                    stockCSV.WriteLine(szLine);
+                }
+                stockCSV.Close();//關閉資料夾
+
+            }
+            catch (Exception ex)
+            {
+                Debug.Print(ex.Message);
+            }
+            return true;
+        }
+        public List<List<string>> getCSV(string filename)
+        {
+            List<List<string>> datass = new List<List<string>>();
+           
+            StreamReader reader = new StreamReader(filename);//讀取資料         
+                while (true)
+                {
+                    string line = reader.ReadLine();
+                    if (line == null) break;
+                    string[] subs = line.Split(',');
+                    if (subs == null) break;
+                    List<string> datas = new List<string>();
+                    foreach (string data in subs)//拆解json資料
+                       {
+                            Debug.Print(data);
+                             datas.Add(data);
+                      }
+                    datass.Add(datas);
+                }   
+            return datass;
+
+
+
+
+
+
+        }
+
+    }     
+```
 
 ## 初始畫面
 ![初始畫面](https://user-images.githubusercontent.com/79679538/172459486-f81d9be3-a671-43ce-aab4-dd4c624abd38.JPG)

@@ -83,6 +83,7 @@ malloc和free要成對出現，因為C語言的記憶體漏洞(Memory leak)非�
 
      如何用指標進行記憶體映射輸出入
 ```
+![image](https://user-images.githubusercontent.com/79679538/172475848-1954b7eb-14e2-48f6-89b4-7630dd0a80b2.png)
 
 
 

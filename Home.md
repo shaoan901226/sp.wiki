@@ -423,6 +423,140 @@ namespace WindowsFormsApp2
     }
 }
 ```
+### 連接資料庫
+```
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using MySql.Data.MySqlClient;
+using System.Data.SqlClient;
+using System.Windows.Forms;
+using System.Data;
+using System.Diagnostics;
+
+namespace WindowsFormsApp2
+{
+    class ClinkSQL
+    {
+        public string server = "127.0.0.1";
+        public string database = "STOCK";
+        public string user = "root";
+        public string password = "RAY880203";
+        public string port = "3306";
+        public string sslM = "none";
+       
+        public List<List<string>> ID (string stockid)
+        {
+            
+            string connString = String.Format("server={0};port={1};user id={2}; password={3}; database={4}; SslMode={5}", server, port, user, password, database, sslM);
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+                MySqlCommand command = new MySqlCommand("select`DAY` ,`Number of shares traded` ,`Turnover`,`Opening price`,`Highest price` ,`Lowest price`,`Closing price`,`Price difference`,`Number of transactions` from `INFOMATION` where STOCKID ="+stockid+";", conn);
+                MySqlDataReader reader = command.ExecuteReader();
+                List<List<string>> datass = new List<List<string>>();
+                while (reader.Read())
+                {
+                    ReadSingleRow((IDataRecord)reader);
+                }
+                void ReadSingleRow(IDataRecord record)
+                {
+
+                    string str = string.Format("{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}", record[0], record[1], record[2], record[3], record[4], record[5], record[6], record[7], record[8]);
+                    string[] subs = str.Split(',');
+                    List<string> datas = new List<string>();
+                    foreach (string data in subs)//拆解json資料
+                    {
+                        Debug.Print(data);
+                        datas.Add(data);
+                    }
+                    datass.Add(datas);   
+                }
+                conn.Close();
+                return datass;
+            }
+             
+        }
+        public List<List<string>> DAY(string syear,string smonth,string sday)
+        {
+            int iyear = Int32.Parse(syear);
+            int imonth = Int32.Parse(smonth);
+            int year =( iyear - 1911)*10;
+            int month = imonth * 10;
+            string day = "";
+            day += "0" +year + month+sday;
+            string connString = String.Format("server={0};port={1};user id={2}; password={3}; database={4}; SslMode={5}", server, port, user, password, database, sslM);
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+                MySqlCommand command = new MySqlCommand("select`DAY` ,`Number of shares traded` ,`Turnover`,`Opening price`,`Highest price` ,`Lowest price`,`Closing price`,`Price difference`,`Number of transactions` from `INFOMATION` where `DAY` ="+ day+"; ", conn);
+                MySqlDataReader reader = command.ExecuteReader();
+                List<List<string>> datass = new List<List<string>>();
+                while (reader.Read())
+                {
+                    ReadSingleRow((IDataRecord)reader);
+                }
+                void ReadSingleRow(IDataRecord record)
+                {
+
+                    string str = string.Format("{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}", record[0], record[1], record[2], record[3], record[4], record[5], record[6], record[7], record[8]);
+                    string[] subs = str.Split(',');
+                    List<string> datas = new List<string>();
+                    foreach (string data in subs)//拆解json資料
+                    {
+                        Debug.Print(data);
+                        datas.Add(data);
+                    }
+                    datass.Add(datas);   
+                }
+                conn.Close();
+                return datass;
+               
+            }
+
+        }
+        public List<List<string>> DAYID(string syear, string smonth,string sday ,string stockid)
+        {
+            int iyear = Int32.Parse(syear);
+            int imonth = Int32.Parse(smonth);
+            int year = (iyear - 1911) * 10;
+            int month = imonth * 10;
+            string day = "";
+            day +="0"+ year + month + sday;
+            string connString = String.Format("server={0};port={1};user id={2}; password={3}; database={4}; SslMode={5}", server, port, user, password, database, sslM);
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+                MySqlCommand command = new MySqlCommand("select`DAY` ,`Number of shares traded` ,`Turnover`,`Opening price`,`Highest price` ,`Lowest price`,`Closing price`,`Price difference`,`Number of transactions` from `INFOMATION` where `DAY` = "+day+" and `STOCKID`="+stockid+";", conn);
+                MySqlDataReader reader = command.ExecuteReader();
+                List<List<string>> datass = new List<List<string>>();
+                while (reader.Read())
+                {
+                    ReadSingleRow((IDataRecord)reader);
+                }
+                void ReadSingleRow(IDataRecord record)
+                {
+
+                    string str = string.Format("{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}", record[0], record[1], record[2], record[3], record[4], record[5], record[6], record[7], record[8]);
+                    string[] subs = str.Split(',');
+                    List<string> datas = new List<string>();
+                    foreach (string data in subs)//拆解json資料
+                    {
+                        Debug.Print(data);
+                        datas.Add(data);
+                    }
+                    datass.Add(datas);
+                }
+                conn.Close();
+                return datass;
+            }
+
+        }
+    }
+}
+```
 
 ##初始畫面
 ![初始畫面](https://user-images.githubusercontent.com/79679538/172459486-f81d9be3-a671-43ce-aab4-dd4c624abd38.JPG)

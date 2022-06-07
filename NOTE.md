@@ -15,6 +15,7 @@
 ![image](https://user-images.githubusercontent.com/79679538/172468704-f25388d5-bc76-4a73-afcf-cec9207ce6cd.png)
 
 ### malloc的優點
+參考資料 http://squall.cs.ntou.edu.tw/cprog/old/Materials/DynamicMemoryAllocation.html
 ```
 1.撰寫程式時程式設計者不需要限制程式所能處理的最多資料項目。
 例如：
@@ -47,7 +48,7 @@ free(studentName);
 ```
 ### malloc的缺點
 ```
-malloc會讓
+malloc分配過多，容易造成記憶體縫隙過多，會讓分配速度過慢。每次malloc都要檢查是否分配成功
 ```
 
 

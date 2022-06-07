@@ -64,6 +64,13 @@ malloc分配過多，容易造成記憶體縫隙過多，會讓分配速度過�
 ![image](https://user-images.githubusercontent.com/79679538/172472991-571e326d-65a7-4373-94cd-20ae9581ace1.png)
 
 
+## 很多公司規定
+```malloc和free要成對出現，因為C語言的記憶體漏洞(Memory leak)非常可怕。
+而且要避免程式出錯，每次分配後都要檢查是否非配成功。
+```
+老師的例子
+
+![image](https://user-images.githubusercontent.com/79679538/172474783-7a078b1e-4806-46e0-b7f0-6b9e6bcd5b64.png)
 
 
 

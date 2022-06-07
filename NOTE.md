@@ -75,6 +75,14 @@ malloc和free要成對出現，因為C語言的記憶體漏洞(Memory leak)非�
 ![image](https://user-images.githubusercontent.com/79679538/172474783-7a078b1e-4806-46e0-b7f0-6b9e6bcd5b64.png)
 
 
+## 學習C語言時要理解指標的意義
+```
+包含:元素指標 結構指標 函數指標
+     
+     字串 陣列與指標的關係
+
+     如何用指標進行記憶體映射輸出入
+```
 
 
 

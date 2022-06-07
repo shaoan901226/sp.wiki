@@ -485,6 +485,18 @@ namespace WindowsFormsApp2
 }
 
 ```
+```
+ class CStock
+    {
+        public string stat { get; set; }
+        public string date { get; set; }
+        public string title { get; set; }
+        public List<string> fields { get; set; }
+        public List<List<string>> data { get; set; }
+        public List<string> datas { get; set; }
+        public List<string> notes { get; set; }
+    }
+```
 ### 連接資料庫
 ```
 using System;
